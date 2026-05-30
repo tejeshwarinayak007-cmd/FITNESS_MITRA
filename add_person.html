@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Mitra - Add Patient Bio Metrics</title>
+    <link rel="stylesheet" href="add-person.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="crm-app-viewport-frame">
+        <aside class="sidebar-wrapper">
+            <div class="sidebar-top-branding">
+                <div class="branding-logo-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>FITNESS <span>MITRA</span></span>
+            </div>
+            <nav class="sidebar-navigation-links">
+                <a href="../dashboard/dashboard.html" class="nav-anchor"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="../add-person/add-person.html" class="nav-anchor active-link"><i class="fa-solid fa-user-plus"></i> Add Person</a>
+                <a href="../search-person/search-person.html" class="nav-anchor"><i class="fa-solid fa-magnifying-glass"></i> Search Person</a>
+            </nav>
+            <div class="sidebar-bottom-actions">
+                <button onclick="handleSystemLogout()" class="system-logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-dashboard-scroller-viewport">
+            <header class="dashboard-top-navbar-line">
+                <div class="header-welcome-message-block">
+                    <h2>Add New Health Record</h2>
+                    <p>Enter biometric indicators to initialize profile profiling maps</p>
+                </div>
+            </header>
+
+            <form id="masterFormMetricProcessor" class="segmented-sections-form-wrapper">
+                <div class="form-block-card">
+                    <h3><span class="step-badge">1</span> Personal Demographics</h3>
+                    <div class="input-fields-row-grid grid-3">
+                        <div class="field-item">
+                            <label>FULL NAME</label>
+                            <input type="text" id="pName" placeholder="e.g. Amit Kumar" required>
+                        </div>
+                        <div class="field-item">
+                            <label>MOBILE NUMBER</label>
+                            <input type="tel" id="pPhone" placeholder="10-digit primary contact" required pattern="[0-9]{10}">
+                        </div>
+                        <div class="field-item sub-grid-2">
+                            <div class="sub-cell">
+                                <label>AGE</label>
+                                <input type="number" id="pAge" placeholder="24" required min="1" max="120">
+                            </div>
+                            <div class="sub-cell">
+                                <label>GENDER</label>
+                                <select id="pGender">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-fields-row-grid grid-3" style="margin-top: 1.25rem;">
+                        <div class="field-item">
+                            <label>DATE OF BIRTH</label>
+                            <input type="date" id="pDob" required>
+                        </div>
+                        <div class="field-item">
+                            <label>PROFESSION</label>
+                            <input type="text" id="pProfession" placeholder="e.g. Software Consultant">
+                        </div>
+                        <div class="field-item">
+                            <label>HEALTH TRANSFORMATION GOAL</label>
+                            <select id="pGoal">
+                                <option>Weight Loss</option>
+                                <option>Muscle Gain</option>
+                                <option>Maintain Physique</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-fields-row-grid full-width-row" style="margin-top: 1.25rem;">
+                        <div class="field-item">
+                            <label>RESIDENTIAL ADDRESS</label>
+                            <input type="text" id="pAddress" placeholder="Current address location parameters">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-block-card">
+                    <h3><span class="step-badge-blue">2</span> Body Health Metrics Grid</h3>
+                    <div class="input-fields-row-grid grid-5">
+                        <div class="field-item">
+                            <label>HEIGHT (CM)</label>
+                            <input type="number" step="0.1" id="mHeight" placeholder="175" required>
+                        </div>
+                        <div class="field-item">
+                            <label>WEIGHT (KG)</label>
+                            <input type="number" step="0.1" id="mWeight" placeholder="70" required>
+                        </div>
+                        <div class="field-item">
+                            <label>AUTO BMI</label>
+                            <input type="text" id="mBmi" placeholder="Calculated" readonly class="disabled-read-input">
+                        </div>
+                        <div class="field-item">
+                            <label>BODY FAT %</label>
+                            <input type="number" step="0.1" id="mBodyFat" placeholder="18.5" required>
+                        </div>
+                        <div class="field-item">
+                            <label>VISCERAL FAT LEVEL</label>
+                            <input type="number" id="mVisFat" placeholder="6" required>
+                        </div>
+                    </div>
+                    <div class="input-fields-row-grid grid-4" style="margin-top: 1.25rem;">
+                        <div class="field-item">
+                            <label>BMR (KCAL)</label>
+                            <input type="number" id="mBmr" placeholder="1650" required>
+                        </div>
+                        <div class="field-item">
+                            <label>SKELETAL MUSCLE %</label>
+                            <input type="number" step="0.1" id="mMuscle" placeholder="34.2" required>
+                        </div>
+                        <div class="field-item">
+                            <label>METABOLIC BODY AGE</label>
+                            <input type="number" id="mBodyAge" placeholder="28" required>
+                        </div>
+                        <div class="field-item">
+                            <label>SUBCUTANEOUS FAT %</label>
+                            <input type="number" step="0.1" id="mSubFat" placeholder="12.4" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-interaction-footer-actions">
+                    <button type="reset" class="action-btn-secondary">Clear Inputs</button>
+                    <button type="submit" class="action-btn-primary">Process Bio-Metrics Data</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <div class="toast-popup-frame" id="successToastNotificationBox">
+        <div class="toast-avatar-check"><i class="fa-solid fa-check"></i></div>
+        <div class="toast-messaging-text">
+            <h5>Telemetry Log Commited</h5>
+            <p>Person record updated successfully</p>
+        </div>
+    </div>
+
+    <script src="add-person.js"></script>
+</body>
+</html>

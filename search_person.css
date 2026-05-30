@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #f8fafc; color: #1e293b; min-height: 100vh; }
+
+.crm-app-viewport-frame { display: flex; min-height: 100vh; }
+
+/* SHARED CROSS ARCHITECTURE SIDEBAR RULES */
+.sidebar-wrapper { 
+    width: 16rem; background: #0f172a; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 10;
+}
+.sidebar-top-branding { display: flex; align-items: center; gap: 0.75rem; color: white; font-weight: 700; font-size: 1.1rem; }
+.branding-logo-box { width: 2.25rem; height: 2.25rem; background: #10b981; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+.sidebar-top-branding span span { color: #10b981; }
+.sidebar-navigation-links { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 2.5rem; flex-grow: 1; }
+.nav-anchor { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: all 0.2s; }
+.nav-anchor:hover { background: #1e293b; color: white; }
+.active-link { background: #10b981 !important; color: white !important; font-weight: 600; }
+.system-logout-btn { width: 100%; padding: 0.75rem; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); color: #f43f5e; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.system-logout-btn:hover { background: #f43f5e; color: white; }
+
+.main-dashboard-scroller-viewport { flex-grow: 1; margin-left: 16rem; padding: 2rem 2.5rem; overflow-y: auto; }
+.dashboard-top-navbar-line { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; border-b: 1px solid #e2e8f0; padding-bottom: 1.5rem; }
+.header-welcome-message-block h2 { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+.header-welcome-message-block p { font-size: 0.85rem; color: #64748b; margin-top: 0.15rem; }
+
+.split-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.live-search-input-lockup-wrapper { position: relative; width: 24rem; }
+.lookup-prefix-decor-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+.live-search-input-lockup-wrapper input { 
+    width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid #e2e8f0; border-radius: 0.75rem;
+    background: white; font-size: 0.875rem; outline: none; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); transition: all 0.2s;
+}
+.live-search-input-lockup-wrapper input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+
+.results-cards-assembly-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.5rem; }
+.profile-preview-card-item { 
+    background: white; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem;
+    display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease-in-out;
+}
+.profile-preview-card-item:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); border-color: #cbd5e1; }
+
+.card-top-identity-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.card-monogram-circle { width: 3rem; height: 3rem; background: #eff6ff; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+.card-identity-text-lockup h4 { font-size: 1rem; font-weight: 700; color: #1e293b; }
+.card-identity-text-lockup p { font-size: 0.75rem; color: #64748b; margin-top: 0.1rem; }
+
+.card-middle-metrics-badges-line { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 0.85rem; margin-bottom: 1.25rem; font-size: 0.8rem; color: #475569; }
+.card-middle-metrics-badges-line span strong { color: #0f172a; }
+.goal-badge { background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.7rem; }
+
+.profile-routing-action-link { 
+    display: block; width: 100%; padding: 0.6rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.5rem;
+    text-align: center; text-decoration: none; font-size: 0.85rem; font-weight: 700; color: #334155; transition: all 0.15s;
+}
+.profile-routing-action-link:hover { background: #10b981; color: white; border-color: #10b981; }
+
+.empty-state-placeholder-notice-block { grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; color: #94a3b8; }
+.empty-state-placeholder-notice-block i { font-size: 3rem; margin-bottom: 1rem; color: #cbd5e1; }
+
+@media(max-width: 1024px) {
+    .sidebar-wrapper { display: none; }
+    .main-dashboard-scroller-viewport { margin-left: 0; padding: 1.5rem; }
+    .split-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .live-search-input-lockup-wrapper { width: 100%; }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Mitra - Comprehensive Patient Profile Record</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="crm-app-viewport-frame">
+        <aside class="sidebar-wrapper">
+            <div class="sidebar-top-branding">
+                <div class="branding-logo-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>FITNESS <span>MITRA</span></span>
+            </div>
+            <nav class="sidebar-navigation-links">
+                <a href="../dashboard/dashboard.html" class="nav-anchor"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="../add-person/add-person.html" class="nav-anchor"><i class="fa-solid fa-user-plus"></i> Add Person</a>
+                <a href="../search-person/search-person.html" class="nav-anchor"><i class="fa-solid fa-magnifying-glass"></i> Search Person</a>
+            </nav>
+            <div class="sidebar-bottom-actions">
+                <button onclick="handleSystemLogout()" class="system-logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-dashboard-scroller-viewport">
+            <section class="patient-master-brief-block-card" id="briefCardLoaderPlaceholder">
+                <p style="color:#94a3b8;">Re-ordering file structure mapping matrices data nodes...</p>
+            </section>
+
+            <div class="tab-selectors-container-row">
+                <button onclick="switchActiveProfileViewTab('vitals-panel', this)" class="view-tab-trigger active-tab-accent">Overview File Matrix</button>
+                <button onclick="switchActiveProfileViewTab('trends-panel', this)" class="view-tab-trigger">Historical Progress Graphs</button>
+                <button onclick="switchActiveProfileViewTab('ai-panel', this)" class="view-tab-trigger"><i class="fa-solid fa-wand-magic-sparkles text-gradient-purple"></i> Smart Non-Diagnostic AI Report</button>
+            </div>
+
+            <div id="tabViewportContainerBox">
+                <div id="vitals-panel" class="view-panel-container">
+                    <div class="metrics-grid-3-columns-layout">
+                        <div class="composition-metrics-sub-card">
+                            <h4>Primary Core Indexes</h4>
+                            <ul class="data-listing-ledger-tree" id="vitalCoreIndexHook">--</ul>
+                        </div>
+                        <div class="composition-metrics-sub-card">
+                            <h4>Tissue Adipose Density Profile</h4>
+                            <ul class="data-listing-ledger-tree" id="vitalFatIndexHook">--</ul>
+                        </div>
+                        <div class="composition-metrics-sub-card">
+                            <h4>Metabolic Assimilation Boundaries</h4>
+                            <ul class="data-listing-ledger-tree" id="vitalMetabolicIndexHook">--</ul>
+                        </div>
+                    </div>
+                    <div class="timeline-log-card-wrapper" style="margin-top: 1.5rem;">
+                        <h3>Biometric History Log Timeline</h3>
+                        <div class="timeline-node-track-axis" id="timelineNodesChronologyHook">--</div>
+                    </div>
+                </div>
+
+                <div id="trends-panel" class="view-panel-container invisible-block-element">
+                    <div class="charts-assembly-flex-block">
+                        <div class="chart-canvas-box">
+                            <h5>Weight Change Analytics Line (kg)</h5>
+                            <div class="canvas-height-limiter-box"><canvas id="profileWeightTrendsCanvas"></canvas></div>
+                        </div>
+                        <div class="chart-canvas-box">
+                            <h5>BMI Progression Boundary</h5>
+                            <div class="canvas-height-limiter-box"><canvas id="profileBMITrendsCanvas"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ai-panel" class="view-panel-container invisible-block-element">
+                    <div class="ai-report-dark-card-wrapper">
+                        <div class="ai-header-title-row">
+                            <span class="ai-pulse-sparkle-icon"><i class="fa-solid fa-wand-magic-sparkles"></i> AI METABOLIC SCORE MATRIX</span>
+                            <div class="ai-health-score-pill-container">Score: <span id="aiHealthScoreHookValue">--</span>%</div>
+                        </div>
+                        <div class="ai-split-grid-analysis-summary-layout">
+                            <div class="ai-summary-text-block">
+                                <h5 id="aiConditionStatusHeader">--</h5>
+                                <div class="ai-bullet-insights-box">
+                                    <p><strong>Tissue Adipose Distribution:</strong> <span id="aiFatDistText">--</span></p>
+                                    <p><strong>Protein Nitrogen Status:</strong> <span id="aiProteinText">--</span></p>
+                                    <p><strong>Iron/Hemoglobin Mapping Profile:</strong> <span id="aiIronText">--</span></p>
+                                </div>
+                            </div>
+                            <div class="ai-nutritional-prescription-block">
+                                <h6>Recommended Dietary Protocol Modifications</h6>
+                                <ul class="dietary-bullet-listings-tree" id="aiFoodsBulletHook">--</ul>
+                                <div class="macro-distribution-summary-box-footer">
+                                    <strong>Caloric Distribution Strategy Matrix:</strong>
+                                    <p id="aiDietStrategyText">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="profile.js"></script>
+</body>
+</html>

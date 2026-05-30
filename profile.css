@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #f8fafc; color: #1e293b; min-height: 100vh; }
+
+.crm-app-viewport-frame { display: flex; min-height: 100vh; }
+
+/* REUSED STRUCTURAL SIDEBAR MASTER CLASS ASSIGNMENTS */
+.sidebar-wrapper { 
+    width: 16rem; background: #0f172a; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 10;
+}
+.sidebar-top-branding { display: flex; align-items: center; gap: 0.75rem; color: white; font-weight: 700; font-size: 1.1rem; }
+.branding-logo-box { width: 2.25rem; height: 2.25rem; background: #10b981; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+.sidebar-top-branding span span { color: #10b981; }
+.sidebar-navigation-links { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 2.5rem; flex-grow: 1; }
+.nav-anchor { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; transition: all 0.2s; }
+.nav-anchor:hover { background: #1e293b; color: white; }
+.active-link { background: #10b981 !important; color: white !important; font-weight: 600; }
+.system-logout-btn { width: 100%; padding: 0.75rem; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); color: #f43f5e; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.system-logout-btn:hover { background: #f43f5e; color: white; }
+
+.main-dashboard-scroller-viewport { flex-grow: 1; margin-left: 16rem; padding: 2rem 2.5rem; overflow-y: auto; }
+
+.patient-master-brief-block-card { 
+    background: white; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.75rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem;
+}
+.identity-monogram-badge-box { width: 4.5rem; height: 4.5rem; background: linear-gradient(135deg, #10b981, #2563eb); border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 1.85rem; font-weight: 800; color: white; }
+.brief-text-lockup-meta h2 { font-size: 1.6rem; font-weight: 800; color: #0f172a; }
+.brief-text-lockup-meta p { font-size: 0.85rem; color: #64748b; margin-top: 0.25rem; }
+.core-goal-badge-display { background: #f0fdf4; color: #16a34a; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 50px; display: inline-block; margin-top: 0.5rem; border: 1px solid #d1fae5; }
+
+.purge-account-profile-trigger-btn { padding: 0.6rem 1.25rem; background: rgba(244,63,94,0.08); border: 1px solid rgba(244,63,94,0.2); color: #e11d48; border-radius: 0.6rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; }
+.purge-account-profile-trigger-btn:hover { background: #e11d48; color: white; }
+
+.tab-selectors-container-row { display: flex; gap: 1.5rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.75rem; }
+.view-tab-trigger { border: none; background: transparent; padding-bottom: 0.85rem; color: #94a3b8; font-weight: 600; font-size: 0.9rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; position: relative; bottom: -2px; }
+.active-tab-accent { color: #10b981 !important; border-color: #10b981 !important; font-weight: 700; }
+.text-gradient-purple { color: #8b5cf6; }
+
+.view-panel-container { transition: opacity 0.25s ease-in-out; }
+.invisible-block-element { display: none !important; }
+
+.metrics-grid-3-columns-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.composition-metrics-sub-card { background: white; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; }
+.composition-metrics-sub-card h4 { font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; border: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.data-listing-ledger-tree { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.data-listing-ledger-tree li { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 500; color: #475569; }
+.data-listing-ledger-tree li strong { color: #0f172a; font-weight: 700; }
+
+.timeline-log-card-wrapper { background: white; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; }
+.timeline-log-card-wrapper h3 { font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; }
+.timeline-node-track-axis { position: relative; border-left: 2px solid #e2e8f0; margin-left: 0.75rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.timeline-log-row-node { position: relative; }
+.node-circle-marker { position: absolute; left: calc(-1.5rem - 6px); top: 2px; width: 10px; height: 10px; background: #10b981; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+.timeline-log-row-node span { font-size: 0.75rem; font-weight: 700; color: #059669; }
+.timeline-log-row-node h6 { font-size: 0.9rem; font-weight: 700; color: #1e293b; margin: 0.15rem 0; }
+.timeline-log-row-node p { font-size: 0.8rem; color: #64748b; }
+
+.charts-assembly-flex-block { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.chart-canvas-box { background: white; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; }
+.chart-canvas-box h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b; }
+.canvas-height-limiter-box { position: relative; width: 100%; height: 16rem; }
+
+/* AI ANALYSIS DARK CONTAINER THEME STYLINGS */
+.ai-report-dark-card-wrapper { background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%); border-radius: 1.25rem; border: 1px solid #312e81; padding: 2rem; color: #e2e8f0; }
+.ai-header-title-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1e293b; padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+.ai-pulse-sparkle-icon { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; color: #a78bfa; letter-spacing: 0.05em; }
+.ai-health-score-pill-container { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #10b981; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 800; font-size: 0.85rem; }
+
+.ai-split-grid-analysis-summary-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; }
+.ai-summary-text-block h5 { font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+.ai-bullet-insights-box { display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.875rem; color: #cbd5e1; }
+.ai-bullet-insights-box p strong { color: #94a3b8; display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem; }
+
+.ai-nutritional-prescription-block { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 1.25rem; border-radius: 0.75rem; }
+.ai-nutritional-prescription-block h6 { font-size: 0.8rem; font-weight: 700; color: #c084fc; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+.dietary-bullet-listings-tree { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; margin-bottom: 1.25rem; }
+.dietary-bullet-listings-tree li::before { content: "• "; color: #a78bfa; font-weight: bold; margin-right: 0.25rem; }
+.macro-distribution-summary-box-footer { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; }
+.macro-distribution-summary-box-footer strong { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; }
+.macro-distribution-summary-box-footer p { font-size: 0.825rem; color: #cbd5e1; margin-top: 0.2rem; line-height: 1.4; }
+
+@media(max-width: 1024px) {
+    .sidebar-wrapper { display: none; }
+    .main-dashboard-scroller-viewport { margin-left: 0; padding: 1.5rem; }
+    .metrics-grid-3-columns-layout, .charts-assembly-flex-block, .ai-split-grid-analysis-summary-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .patient-master-brief-block-card { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Mitra - Management Dashboard Hub</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="crm-app-viewport-frame">
+        <aside class="sidebar-wrapper">
+            <div class="sidebar-top-branding">
+                <div class="branding-logo-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>FITNESS <span>MITRA</span></span>
+            </div>
+            <nav class="sidebar-navigation-links">
+                <a href="../dashboard/dashboard.html" class="nav-anchor active-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="../add-person/add-person.html" class="nav-anchor"><i class="fa-solid fa-user-plus"></i> Add Person</a>
+                <a href="../search-person/search-person.html" class="nav-anchor"><i class="fa-solid fa-magnifying-glass"></i> Search Person</a>
+            </nav>
+            <div class="sidebar-bottom-actions">
+                <button onclick="handleSystemLogout()" class="system-logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-dashboard-scroller-viewport">
+            <header class="dashboard-top-navbar-line">
+                <div class="header-welcome-message-block">
+                    <h2>Welcome Back, Admin 👋</h2>
+                    <p>Operational health metrics directory assessment module interface panel</p>
+                </div>
+                <div class="calendar-badge-capsule" id="liveCalendarBadge">-- --- ----</div>
+            </header>
+
+            <section class="statistical-cards-grid">
+                <div class="metric-score-card">
+                    <div class="score-card-text">
+                        <span class="card-metric-title">TOTAL REGISTERED INDIVIDUALS</span>
+                        <h4 id="totalPersonsValue">0</h4>
+                    </div>
+                    <div class="score-card-decor-icon accent-green"><i class="fa-solid fa-users"></i></div>
+                </div>
+                <div class="metric-score-card">
+                    <div class="score-card-text">
+                        <span class="card-metric-title">TOTAL ASSESSMENTS INDEXED</span>
+                        <h4 id="totalReportsValue">0</h4>
+                    </div>
+                    <div class="score-card-decor-icon accent-blue"><i class="fa-solid fa-file-invoice-byphrase"></i></div>
+                </div>
+            </div>
+
+            <section class="quick-nav-actions-bar">
+                <a href="../add-person/add-person.html" class="action-card-btn color-green">
+                    <i class="fa-solid fa-user-plus"></i> Initialize New Profile Form
+                </a>
+                <a href="../search-person/search-person.html" class="action-card-btn color-blue">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search System Indexes Directory
+                </a>
+            </section>
+
+            <section class="split-analytics-data-table-layout">
+                <div class="data-table-card-wrapper">
+                    <h3>Recent System Logging Updates</h3>
+                    <div class="table-scroller-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>BMI INDEX</th>
+                                    <th>WEIGHT METRIC</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardActivityTableHook">
+                                <tr><td colspan="4" style="text-align:center; padding: 2rem; color: #94a3b8;">Processing ledger matrix streams...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
